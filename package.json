@@ -22,7 +22,29 @@
   },
   "files": [
     "icons/**/*.svg",
+    "components/**/*",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-inlinesvg": "^3.0.0",
+    "styled-components": "^5.0.0 || ^6.0.0",
+    "polished": "^4.0.0",
+    "dompurify": "^2.0.0 || ^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-inlinesvg": {
+      "optional": false
+    },
+    "styled-components": {
+      "optional": false
+    },
+    "polished": {
+      "optional": false
+    },
+    "dompurify": {
+      "optional": false
+    }
+  }
 }

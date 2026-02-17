@@ -23,7 +23,41 @@ You can download individual icons or the entire collection directly from GitHub.
 
 ## Usage
 
-### In React Projects
+### Option 1: With Cosmos Icon Component (Recommended)
+
+The repository includes a ready-to-use React Icon component with full TypeScript support, accessibility features, and consistent styling.
+
+1. **Install dependencies:**
+   ```bash
+   npm install react-inlinesvg styled-components polished dompurify
+   npm install -D @types/react-inlinesvg @types/dompurify
+   ```
+
+2. **Copy the Icon component and icons to your project:**
+   ```bash
+   cp -r cosmos-icons/components/icon src/components/icon
+   cp -r cosmos-icons/icons src/components/icons
+   ```
+
+3. **Add TypeScript declarations** (create `src/vite-env.d.ts` or `src/types.d.ts`):
+   ```typescript
+   declare module '*.svg' {
+     const content: string;
+     export default content;
+   }
+   ```
+
+4. **Use the component:**
+   ```tsx
+   import Icon from './components/icon';
+   import userIcon from './components/icons/user.svg';
+   
+   <Icon path={userIcon} size={24} strokeColor="#000" />
+   ```
+
+See [Icon Component Documentation](./components/icon/README.md) for full usage details.
+
+### Option 2: Direct SVG Usage
 
 1. Copy the `icons` folder to your project:
    ```bash
@@ -36,23 +70,35 @@ You can download individual icons or the entire collection directly from GitHub.
    import calendarIcon from './components/icons/calendar.svg';
    ```
 
-3. Use with your icon component (e.g., react-inlinesvg):
+3. Use with react-inlinesvg or your own icon component:
    ```tsx
-   import Icon from 'react-inlinesvg';
+   import InlineSVG from 'react-inlinesvg';
    
-   <Icon src={userIcon} />
+   <InlineSVG src={userIcon} />
    ```
 
-### With Cosmos Icon Component
+## Icon Component
 
-If you're using the Cosmos Icon component:
+The included Icon component provides:
 
-```typescript
-import Icon from '@cosmos/components/icon/icon';
-import userIcon from '@cosmos/components/icon/icons/user.svg';
+- ✅ **Inline SVG rendering** with react-inlinesvg
+- ✅ **Customizable styling** (size, stroke color, stroke width)
+- ✅ **Accessibility support** (ARIA labels, roles)
+- ✅ **Security** (optional DOMPurify sanitization)
+- ✅ **TypeScript support** with full type definitions
+- ✅ **Styled components** for consistent theming
 
-<Icon path={userIcon} size={24} strokeColor="#000" />
+```tsx
+<Icon 
+  path={userIcon} 
+  size={32} 
+  strokeColor="#3B82F6" 
+  strokeWidth={2}
+  ariaLabel="User profile"
+/>
 ```
+
+See the [Icon Component README](./components/icon/README.md) for complete documentation.
 
 ## Icon Naming
 
