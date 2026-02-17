@@ -1,0 +1,28 @@
+{
+  "name": "@cosmos/icons",
+  "version": "1.0.0",
+  "description": "A collection of 515+ SVG icons for use in React projects with Cosmos design system",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "list-icons": "find icons -name '*.svg' | xargs -I {} basename {} .svg | sort"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "cosmos",
+    "design-system"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/federicocella/cosmos-icons.git"
+  },
+  "files": [
+    "icons/**/*.svg",
+    "README.md",
+    "LICENSE"
+  ]
+}
